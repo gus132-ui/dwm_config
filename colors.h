@@ -22,12 +22,12 @@
 
 static const char *fonts[]          = { "Terminus:pixelsize=16:antialias=false" };
 
-static const char col_bar_bg[]      = "#e9e9e7";
-static const char col_bar_text[]    = "#16150f";
-static const char col_sel_bg[]      = "#25518c";
+static const char col_bar_bg[]      = "#1e1821";
+static const char col_bar_text[]    = "#d4c7db";
+static const char col_sel_bg[]      = "#a75083";
 static const char col_sel_text[]    = "#ffffff";
-static const char col_border[]      = "#25518c";
-static const char col_border_norm[] = "#e9e9e7";
+static const char col_border[]      = "#b78874";
+static const char col_border_norm[] = "#1e1821";
 
 static const char *colors[][3]      = {
 	/*                    fg             bg           border          */

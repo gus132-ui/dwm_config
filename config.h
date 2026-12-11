@@ -23,6 +23,7 @@ static const Rule rules[] = {
 	 */
 	/* class    instance  title  tags mask  isfloating  isterminal  noswallow  monitor */
 { "st-256color",     NULL,     NULL,  0,         0,          1,          0,         -1 },
+{ "Screenruler",     NULL,     NULL,  0,         1,          0,          0,         -1 },
 
 };
 
@@ -74,7 +75,7 @@ static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, NULL };
 static const char *termcmd[]  = {"sh", "-lc", "cd \"$HOME\" && exec st", NULL};
 static const char scratchpadname[] = "scratchpad";
 static const char *scratchpadcmd[] = { "st", "-t", scratchpadname, "-g", "120x34", NULL };
-static const char *rofi[] = {"rofi", "-show", "drun", "-theme", "/home/lukasz/.config/rofi/gruvbox-dwm.rasi", NULL };
+static const char *rofi[] = {"rofi", "-show", "drun", NULL };
 static const char *vimwikicmd[] = { "st", "-e", "vim", "+VimwikiIndex", NULL };
 static const char *surflaunch[] = { "surf-launch", NULL };
 
@@ -130,9 +131,9 @@ static Keychord *keychords[] = {
     &((Keychord){1, {{MODKEY, XK_s}},      spawn,          SHCMD("flameshot gui -r | xclip -selection clipboard -t image/png") }),
     &((Keychord){1, {{Mod1Mask, XK_s}}, spawn, SHCMD("flameshot gui") }),
     &((Keychord){1, {{0, XK_Print}}, spawn, SHCMD("flameshot gui -r | xclip -selection clipboard -t image/png") }), /* as on `retro` */
+    &((Keychord){1, {{MODKEY, XK_f}}, spawn, SHCMD("shot2claude") }),
     /* scratchpad: MOD + ` (grave) */
-    &((Keychord){1, {{MODKEY, XK_grave}},
-        togglescratch, {.v = scratchpadcmd} }),
+    &((Keychord){1, {{MODKEY, XK_grave}}, togglescratch, {.v = scratchpadcmd} }),
 
     /* sticky: mod + a + s */
     &((Keychord){ 2, {{ MODKEY, XK_c }, { 0, XK_s }}, togglesticky, {0} }),
