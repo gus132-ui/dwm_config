@@ -285,6 +285,8 @@ static Keychord *keychords[] = {
 
     /* quit */
     &((Keychord){1, {{MODKEY|ShiftMask, XK_q}}, quit, {0} }),
+    /* restart in place, windows kept (restartsig) */
+    &((Keychord){1, {{MODKEY|ControlMask|ShiftMask, XK_q}}, quit, {1} }),
     &((Keychord){3, {{MODKEY, XK_c}, {0, XK_l}, {0, XK_o}},
     spawn, SHCMD("slock &") }),
 };
