@@ -323,15 +323,11 @@ static Monitor *mons, *selmon;
 static Window root, wmcheckwin;
 static xcb_connection_t *xcon;
 unsigned int currentkey = 0;
-static const unsigned int gappih = 20;
-static const unsigned int gappiv = 10;
-static const unsigned int gappoh = 10;
-static const unsigned int gappov = 30;
-static       int smartgaps       = 0;
+#include "vanitygaps.h"
 /* configuration, allows nested code to access above variables */
+#include "config.h"
 #include "vanitygaps.c"
 #include "movestack.c"
-#include "config.h"
 static unsigned int scratchtag = 1 << LENGTH(tags);
 
 

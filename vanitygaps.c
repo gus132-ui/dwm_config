@@ -1,18 +1,3 @@
-/* Key binding functions */
-static void defaultgaps(const Arg *arg);
-static void incrgaps(const Arg *arg);
-static void togglegaps(const Arg *arg);
-/* Layouts (delete the ones you do not need) */
-static void bstack(Monitor *m);
-static void centeredmaster(Monitor *m);
-static void dwindle(Monitor *m);
-static void fibonacci(Monitor *m, int s);
-static void tile(Monitor *m);
-/* Internals */
-static void getgaps(Monitor *m, int *oh, int *ov, int *ih, int *iv, unsigned int *nc);
-static void getfacts(Monitor *m, int msize, int ssize, float *mf, float *sf, int *mr, int *sr);
-static void setgaps(int oh, int ov, int ih, int iv);
-
 /* Settings */
 #if !PERTAG_PATCH
 static int enablegaps = 1;
@@ -44,9 +29,15 @@ togglegaps(const Arg *arg)
 	arrange(NULL);
 }
 
+/* full reset: gaps back on (if Alt+0 turned them off) and back to config.h sizes */
 void
 defaultgaps(const Arg *arg)
 {
+	#if PERTAG_PATCH
+	selmon->pertag->enablegaps[selmon->pertag->curtag] = 1;
+	#else
+	enablegaps = 1;
+	#endif // PERTAG_PATCH
 	setgaps(gappoh, gappov, gappih, gappiv);
 }
 

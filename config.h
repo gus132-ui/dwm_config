@@ -9,6 +9,13 @@ static const int scalepreview       = 4;        /* tag-preview: screen w and h /
 static const int previewbar         = 1;        /* tag-preview: include the bar in the snapshot */
 static const int showbar            = 1;
 static const int topbar             = 1;
+/* vanitygaps: inner (between windows) and outer (to the screen edge) gaps, px.
+ * Mod+= / Mod+- change them, Alt+0 toggles, Alt+Shift+0 restores these values. */
+static const unsigned int gappih    = 20;       /* horiz inner gap between windows */
+static const unsigned int gappiv    = 10;       /* vert inner gap between windows */
+static const unsigned int gappoh    = 10;       /* horiz outer gap, windows to screen edge */
+static const unsigned int gappov    = 30;       /* vert outer gap, windows to screen edge */
+static       int smartgaps          = 0;        /* 1 means no outer gap with a single window */
 /* Colours and bar font: GENERATED, do not edit here.
  *   ~/git/transfiguration-themes: ./install.sh dwm <scheme>
  * then rebuild. Defines fonts[], the col_* strings and colors[][3].
@@ -161,19 +168,17 @@ static Keychord *keychords[] = {
     &((Keychord){2, {{MODKEY, XK_b}, {0, XK_j}},
         spawn, SHCMD("brightnessctl set 10%-") }),   /* dimmer */
 
-    /* Keychron Fn-layer spares; F15-F24 keysyms named via xmodmap in .xinitrc.
-       F20 = ex-Cortana key (right of PrtSc); Fn+1..4 = F21..F24;
-       Fn+5..9 = F15..F19 and F21 (Fn+1) unbound. */
+    /* Keychron Fn-layer spares; F15-F24 keysyms named by ~/.local/bin/keymap-apply
+       (xmodmap, run from .xinitrc). F20 = ex-Cortana key (right of PrtSc);
+       Fn+1..4 = F21..F24. Free: Fn+1 (F21), Fn+4 (F24), Fn+5..9 (F15..F19). */
     &((Keychord){1, {{0, XK_F20}}, spawn, SHCMD("slock") }),                  /* ex-Cortana: lock */
     &((Keychord){1, {{0, XK_F22}}, spawn, SHCMD("sink-cycle") }),             /* Fn+2 audio output */
     &((Keychord){1, {{0, XK_F23}}, spawn, SHCMD("dunstctl history-pop") }),   /* Fn+3 notif history */
-    &((Keychord){1, {{0, XK_F24}}, spawn, SHCMD("st -e pulsemixer") }),       /* Fn+4 mixer */
 
     /* Restored from the `retro` branch, which the 6.8 migration left behind.
      * Laptop Fn layer emits F13/F14; media + brightness keys emit XF86XK_*. */
     &((Keychord){1, {{0, XK_F13}}, spawn, SHCMD("$HOME/.local/bin/dfm-drag") }), /* Fn+F3 pick file + drag */
     &((Keychord){1, {{0, XK_F14}}, spawn, SHCMD("st -e vifm") }),             /* Fn+F4 file manager */
-    &((Keychord){1, {{0, XK_F21}}, spawn, SHCMD("st -e pulsemixer") }),       /* mixer (Keychron) */
     &((Keychord){1, {{0, XF86XK_AudioMute}},         spawn, SHCMD("pamixer -t") }),
     &((Keychord){1, {{0, XF86XK_AudioRaiseVolume}},  spawn, SHCMD("pamixer -i 5") }),
     &((Keychord){1, {{0, XF86XK_AudioLowerVolume}},  spawn, SHCMD("pamixer -d 5") }),
