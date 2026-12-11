@@ -252,9 +252,6 @@ static Keychord *keychords[] = {
 &((Keychord){ 3, {{ MODKEY, XK_c }, { 0, XK_t }, { 0, XK_Return }},
     spawn, SHCMD("setsid sanctum-term >/dev/null 2>&1 &")
 }),	
-&((Keychord){2, {{MODKEY, XK_a}, {0, XK_s}},
-  spawn, SHCMD("surf-launch")
-}),
     /* layouts on Alt+1..8 */
     &((Keychord){1, {{Mod1Mask, XK_1}},    setlayout,      {.v = &layouts[0]} }),  /* tile        */
     &((Keychord){1, {{Mod1Mask, XK_2}},    setlayout,      {.v = &layouts[1]} }),  /* monocle     */
