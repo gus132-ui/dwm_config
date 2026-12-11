@@ -5,6 +5,8 @@
 static const unsigned int borderpx  = 2;
 static const unsigned int snap      = 32;
 static const int swallowfloating    = 0;        /* 1 means swallow floating windows by default */
+static const int scalepreview       = 4;        /* tag-preview: screen w and h / scalepreview */
+static const int previewbar         = 1;        /* tag-preview: include the bar in the snapshot */
 static const int showbar            = 1;
 static const int topbar             = 1;
 /* Colours and bar font: GENERATED, do not edit here.
