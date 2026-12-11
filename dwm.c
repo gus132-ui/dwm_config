@@ -328,7 +328,6 @@ static const unsigned int gappiv = 10;
 static const unsigned int gappoh = 10;
 static const unsigned int gappov = 30;
 static       int smartgaps       = 0;
-#define FORCE_VSPLIT 1
 /* configuration, allows nested code to access above variables */
 #include "vanitygaps.c"
 #include "movestack.c"

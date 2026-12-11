@@ -36,19 +36,15 @@ static const int resizehints = 1;    /* 1 means respect size hints in tiled resi
 static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen window */
 static const int refreshrate = 120;  /* refresh rate (per second) for client move/resize */
 
-#define FORCE_VSPLIT 1  /* nrowgrid layout: force two clients to always split vertically */
 
 static const Layout layouts[] = {
 	/* symbol     arrange function */
-	{ "[]=",      tile },    /* 0 first entry is default */
+	{ "[]=",      tile },           /* 0 first entry is default */
 	{ "[M]",      monocle },        /* 1 */
-	{ "[@]",      spiral },         /* 2 */
-	{ "[\\]",     dwindle },        /* 3 */
-	{ "TTT",      bstack },         /* 4 */
-	{ "###",      nrowgrid },       /* 5 */
-	{ "---",      horizgrid },      /* 6 */
-	{ ":::",      gaplessgrid },    /* 7 */
-	{ "|M|",      centeredmaster }, /* 8 */
+	{ "TTT",      bstack },         /* 2 */
+	{ ":::",      gaplessgrid },    /* 3 */
+	{ "|M|",      centeredmaster }, /* 4 */
+	{ "[\\]",     dwindle },        /* 5 */
 	{ NULL,       NULL },
 };
 
@@ -136,7 +132,7 @@ static Keychord *keychords[] = {
     &((Keychord){ 2, {{ MODKEY, XK_c }, { 0, XK_s }}, togglesticky, {0} }),
 
     /* layouts */
-    &((Keychord){1, {{MODKEY, XK_m}},      setlayout,      {.v = &layouts[2]} }),
+    &((Keychord){1, {{MODKEY, XK_m}},      setlayout,      {.v = &layouts[1]} }),  /* monocle */
     &((Keychord){1, {{MODKEY, XK_space}},  setlayout,      {0} }),
     &((Keychord){1, {{MODKEY|ShiftMask, XK_space}}, togglefloating, {0} }),
 
@@ -252,15 +248,13 @@ static Keychord *keychords[] = {
 &((Keychord){ 3, {{ MODKEY, XK_c }, { 0, XK_t }, { 0, XK_Return }},
     spawn, SHCMD("setsid sanctum-term >/dev/null 2>&1 &")
 }),	
-    /* layouts on Alt+1..8 */
-    &((Keychord){1, {{Mod1Mask, XK_1}},    setlayout,      {.v = &layouts[0]} }),  /* tile        */
-    &((Keychord){1, {{Mod1Mask, XK_2}},    setlayout,      {.v = &layouts[1]} }),  /* monocle     */
-    &((Keychord){1, {{Mod1Mask, XK_3}},    setlayout,      {.v = &layouts[4]} }),  /* bstack      */
-    &((Keychord){1, {{Mod1Mask, XK_4}},    setlayout,      {.v = &layouts[5]} }),  /* nrowgrid    */
-    &((Keychord){1, {{Mod1Mask, XK_5}},    setlayout,      {.v = &layouts[7]} }), /* gaplessgrid */
-    &((Keychord){1, {{Mod1Mask, XK_6}},    setlayout,      {.v = &layouts[8]} }), /* centeredmaster */
-    &((Keychord){1, {{Mod1Mask, XK_7}},    setlayout,      {.v = &layouts[3]} }),  /* dwindle     */
-    &((Keychord){1, {{Mod1Mask, XK_8}},    setlayout,      {.v = &layouts[6]} }),  /* horizgrid   */
+    /* layouts on Alt+1..6 */
+    &((Keychord){1, {{Mod1Mask, XK_1}},    setlayout,      {.v = &layouts[0]} }),  /* tile           */
+    &((Keychord){1, {{Mod1Mask, XK_2}},    setlayout,      {.v = &layouts[1]} }),  /* monocle        */
+    &((Keychord){1, {{Mod1Mask, XK_3}},    setlayout,      {.v = &layouts[2]} }),  /* bstack         */
+    &((Keychord){1, {{Mod1Mask, XK_4}},    setlayout,      {.v = &layouts[3]} }),  /* gaplessgrid    */
+    &((Keychord){1, {{Mod1Mask, XK_5}},    setlayout,      {.v = &layouts[4]} }),  /* centeredmaster */
+    &((Keychord){1, {{Mod1Mask, XK_6}},    setlayout,      {.v = &layouts[5]} }),  /* dwindle        */
 
     /* tags (from TAGKEYS macro – already keychord-aware) */
     TAGKEYS( XK_1, 0)
@@ -286,7 +280,7 @@ static Keychord *keychords[] = {
 static const Button buttons[] = {
 	/* click                event mask      button          function        argument */
 	{ ClkLtSymbol,          0,              Button1,        setlayout,      {0} },
-	{ ClkLtSymbol,          0,              Button3,        setlayout,      {.v = &layouts[2]} },
+	{ ClkLtSymbol,          0,              Button3,        setlayout,      {.v = &layouts[1]} }, /* monocle */
 	{ ClkWinTitle,          0,              Button2,        zoom,           {0} },
 	/* right-click desktop menu: xmenu via ~/.local/bin/dwm-menu (empty desktop or title area) */
 	{ ClkRootWin,           0,              Button3,        spawn,          SHCMD("dwm-menu") },
