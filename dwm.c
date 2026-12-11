@@ -273,7 +273,6 @@ static void zoom(const Arg *arg);
 
 static void showtagpreview(unsigned int i);
 static void takepreview(void);
-static void previewtag(const Arg *arg);
 
 static pid_t getparentprocess(pid_t p);
 static int isdescprocess(pid_t p, pid_t c);
@@ -2031,16 +2030,6 @@ takepreview(void)
 			selmon->mw / scalepreview, selmon->mh / scalepreview);
 		imlib_free_image();
 	}
-}
-
-void
-previewtag(const Arg *arg)
-{
-	if (selmon->previewshow != (arg->ui + 1))
-		selmon->previewshow = arg->ui + 1;
-	else
-		selmon->previewshow = 0;
-	showtagpreview(arg->ui);
 }
 
 void

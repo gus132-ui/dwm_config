@@ -40,20 +40,15 @@ static const int refreshrate = 120;  /* refresh rate (per second) for client mov
 
 static const Layout layouts[] = {
 	/* symbol     arrange function */
-	{ "[]=",      tile },    /* first entry is default */
-	{ "[M]",      monocle },
-	{ "[@]",      spiral },
-	{ "[\\]",     dwindle },
-	{ "H[]",      deck },
-	{ "TTT",      bstack },
-	{ "===",      bstackhoriz },
-	{ "HHH",      grid },
-	{ "###",      nrowgrid },
-	{ "---",      horizgrid },
-	{ ":::",      gaplessgrid },
-	{ "|M|",      centeredmaster },
-	{ ">M>",      centeredfloatingmaster },
-	{ "><>",      NULL },    /* no layout function means floating behavior */
+	{ "[]=",      tile },    /* 0 first entry is default */
+	{ "[M]",      monocle },        /* 1 */
+	{ "[@]",      spiral },         /* 2 */
+	{ "[\\]",     dwindle },        /* 3 */
+	{ "TTT",      bstack },         /* 4 */
+	{ "###",      nrowgrid },       /* 5 */
+	{ "---",      horizgrid },      /* 6 */
+	{ ":::",      gaplessgrid },    /* 7 */
+	{ "|M|",      centeredmaster }, /* 8 */
 	{ NULL,       NULL },
 };
 
@@ -81,7 +76,6 @@ static const char scratchpadname[] = "scratchpad";
 static const char *scratchpadcmd[] = { "st", "-t", scratchpadname, "-g", "120x34", NULL };
 static const char *rofi[] = {"rofi", "-show", "drun", NULL };
 static const char *vimwikicmd[] = { "st", "-e", "vim", "+VimwikiIndex", NULL };
-static const char *surflaunch[] = { "surf-launch", NULL };
 
 static Keychord *keychords[] = {
     /* modifier / key / function / argument */
@@ -116,7 +110,6 @@ static Keychord *keychords[] = {
     &((Keychord){1, {{MODKEY, XK_Tab}},    view,           {0} }),
     &((Keychord){1, {{MODKEY, XK_q}},      killclient,     {0} }),
 
-    /* application launchers – single key */
     /* application launchers */
 
     &((Keychord){3, {{MODKEY, XK_a}, {0, XK_f}, {0, XK_f}}, 
@@ -139,7 +132,7 @@ static Keychord *keychords[] = {
     /* scratchpad: MOD + ` (grave) */
     &((Keychord){1, {{MODKEY, XK_grave}}, togglescratch, {.v = scratchpadcmd} }),
 
-    /* sticky: mod + a + s */
+    /* sticky: mod + c + s */
     &((Keychord){ 2, {{ MODKEY, XK_c }, { 0, XK_s }}, togglesticky, {0} }),
 
     /* layouts */
@@ -147,8 +140,7 @@ static Keychord *keychords[] = {
     &((Keychord){1, {{MODKEY, XK_space}},  setlayout,      {0} }),
     &((Keychord){1, {{MODKEY|ShiftMask, XK_space}}, togglefloating, {0} }),
 
-    /* view/tag all */
-    &((Keychord){1, {{MODKEY, XK_0}},      view,           {.ui = ~0 } }),
+    /* tag all (Mod+0 is the cfact reset above) */
     &((Keychord){1, {{MODKEY|ShiftMask, XK_0}}, tag,       {.ui = ~0 } }),
 
     /* monitors */
@@ -161,9 +153,9 @@ static Keychord *keychords[] = {
     &((Keychord){2, {{MODKEY, XK_v}, {0, XK_m}},
         spawn, SHCMD("pamixer -t") }),           /* mute toggle */
     &((Keychord){2, {{MODKEY, XK_v}, {0, XK_j}},
-        spawn, SHCMD("pamixer -d 10") }),           
+        spawn, SHCMD("pamixer -d 5") }),           
     &((Keychord){2, {{MODKEY, XK_v}, {0, XK_k}},
-        spawn, SHCMD("pamixer -i 10") }),           
+        spawn, SHCMD("pamixer -i 5") }),           
     &((Keychord){2, {{MODKEY, XK_v}, {0, XK_p}},
         spawn, SHCMD("st -e pulsemixer") }),         /* pulsemixer */
     &((Keychord){2, {{MODKEY, XK_v}, {0, XK_t}},
@@ -187,15 +179,15 @@ static Keychord *keychords[] = {
     &((Keychord){1, {{0, XK_F14}}, spawn, SHCMD("st -e vifm") }),             /* Fn+F4 file manager */
     &((Keychord){1, {{0, XK_F21}}, spawn, SHCMD("st -e pulsemixer") }),       /* mixer (Keychron) */
     &((Keychord){1, {{0, XF86XK_AudioMute}},         spawn, SHCMD("pamixer -t") }),
-    &((Keychord){1, {{0, XF86XK_AudioRaiseVolume}},  spawn, SHCMD("pamixer -i 10") }),
-    &((Keychord){1, {{0, XF86XK_AudioLowerVolume}},  spawn, SHCMD("pamixer -d 10") }),
+    &((Keychord){1, {{0, XF86XK_AudioRaiseVolume}},  spawn, SHCMD("pamixer -i 5") }),
+    &((Keychord){1, {{0, XF86XK_AudioLowerVolume}},  spawn, SHCMD("pamixer -d 5") }),
     &((Keychord){1, {{0, XF86XK_AudioPlay}},         spawn, SHCMD("media-toggle") }),
     &((Keychord){1, {{0, XF86XK_AudioNext}},         spawn, SHCMD("media-next") }),
     &((Keychord){1, {{0, XF86XK_AudioPrev}},         spawn, SHCMD("media-prev") }),
     &((Keychord){1, {{0, XF86XK_MonBrightnessUp}},   spawn, SHCMD("brightnessctl set +10%") }),
     &((Keychord){1, {{0, XF86XK_MonBrightnessDown}}, spawn, SHCMD("brightnessctl set 10%-") }),
 
-/* Mod + c + r + v -> rofi naming conventions*/
+/* Mod + c + r -> rofi naming conventions */
 &((Keychord){2, {{MODKEY, XK_c}, {0, XK_r}},
     spawn, SHCMD("rofi-cheat")
 }),
@@ -208,11 +200,11 @@ static Keychord *keychords[] = {
 &((Keychord){3, {{MODKEY, XK_c}, {0, XK_p}, {0, XK_p}},
   spawn, SHCMD("passmenu")
 }),
-	/* Mod + c + o + o -> passmenu-otp */
+/* Mod + c + o + o -> passmenu-otp */
 &((Keychord){3, {{MODKEY, XK_c}, {0, XK_o}, {0, XK_o}},
   spawn, SHCMD("passmenu-otp")
 }),
-	/* Mod + c + l + l -> passmenu-otp */
+/* Mod + c + l + l -> clipmenu */
 &((Keychord){3, {{MODKEY, XK_c}, {0, XK_l}, {0, XK_l}},
   spawn, SHCMD("clipmenu")
 }),
@@ -250,9 +242,6 @@ static Keychord *keychords[] = {
 &((Keychord){ 2, {{ MODKEY, XK_c }, { 0, XK_h }},
     spawn, SHCMD("hledger-category-select") }),
 
-&((Keychord){3, {{MODKEY, XK_c}, {0, XK_s}, {0, XK_f}},
-  spawn, SHCMD("st -e ~/.sfeed/sfeed.sh")
-}),
 
 &((Keychord){1, {{Mod1Mask, XK_o}},
     spawn, SHCMD("opener")
@@ -269,12 +258,12 @@ static Keychord *keychords[] = {
     /* layouts on Alt+1..8 */
     &((Keychord){1, {{Mod1Mask, XK_1}},    setlayout,      {.v = &layouts[0]} }),  /* tile        */
     &((Keychord){1, {{Mod1Mask, XK_2}},    setlayout,      {.v = &layouts[1]} }),  /* monocle     */
-    &((Keychord){1, {{Mod1Mask, XK_3}},    setlayout,      {.v = &layouts[5]} }),  /* bstack      */
-    &((Keychord){1, {{Mod1Mask, XK_4}},    setlayout,      {.v = &layouts[8]} }),  /* nrowgrid    */
-    &((Keychord){1, {{Mod1Mask, XK_5}},    setlayout,      {.v = &layouts[10]} }), /* gaplessgrid */
-    &((Keychord){1, {{Mod1Mask, XK_6}},    setlayout,      {.v = &layouts[11]} }), /* centeredmaster */
+    &((Keychord){1, {{Mod1Mask, XK_3}},    setlayout,      {.v = &layouts[4]} }),  /* bstack      */
+    &((Keychord){1, {{Mod1Mask, XK_4}},    setlayout,      {.v = &layouts[5]} }),  /* nrowgrid    */
+    &((Keychord){1, {{Mod1Mask, XK_5}},    setlayout,      {.v = &layouts[7]} }), /* gaplessgrid */
+    &((Keychord){1, {{Mod1Mask, XK_6}},    setlayout,      {.v = &layouts[8]} }), /* centeredmaster */
     &((Keychord){1, {{Mod1Mask, XK_7}},    setlayout,      {.v = &layouts[3]} }),  /* dwindle     */
-    &((Keychord){1, {{Mod1Mask, XK_8}},    setlayout,      {.v = &layouts[9]} }),  /* horizgrid   */
+    &((Keychord){1, {{Mod1Mask, XK_8}},    setlayout,      {.v = &layouts[6]} }),  /* horizgrid   */
 
     /* tags (from TAGKEYS macro – already keychord-aware) */
     TAGKEYS( XK_1, 0)
