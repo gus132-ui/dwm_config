@@ -247,6 +247,7 @@ static void tagmon(const Arg *arg);
 static void togglebar(const Arg *arg);
 static void togglefloating(const Arg *arg);
 static void togglefullscr(const Arg *arg);
+static void togglemonocle(const Arg *arg);
 static void togglesticky(const Arg *arg);
 static void togglescratch(const Arg *arg);
 static void toggletag(const Arg *arg);
@@ -2271,6 +2272,16 @@ togglefullscr(const Arg *arg)
 {
 	if (selmon->sel)
 		setfullscreen(selmon->sel, !selmon->sel->isfullscreen);
+}
+
+/* monocle on/off: into monocle, or back to the previous layout if already there */
+void
+togglemonocle(const Arg *arg)
+{
+	if (selmon->lt[selmon->sellt]->arrange == monocle)
+		setlayout(&(Arg){0});
+	else
+		setlayout(arg);
 }
 
 void

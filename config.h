@@ -139,7 +139,7 @@ static Keychord *keychords[] = {
     &((Keychord){ 2, {{ MODKEY, XK_c }, { 0, XK_s }}, togglesticky, {0} }),
 
     /* layouts */
-    &((Keychord){1, {{MODKEY, XK_m}},      setlayout,      {.v = &layouts[1]} }),  /* monocle */
+    &((Keychord){1, {{MODKEY, XK_m}},      togglemonocle,  {.v = &layouts[1]} }),  /* monocle on/off */
     &((Keychord){1, {{MODKEY, XK_space}},  setlayout,      {0} }),
     &((Keychord){1, {{MODKEY|ShiftMask, XK_space}}, togglefloating, {0} }),
     &((Keychord){1, {{MODKEY|ShiftMask, XK_f}}, togglefullscr, {0} }),   /* true fullscreen on/off */
